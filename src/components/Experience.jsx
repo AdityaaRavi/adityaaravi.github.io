@@ -6,10 +6,23 @@ const Experience = () => {
   const experiences = [
     {
       title: 'Software Engineer',
+      company: 'Zip',
+      location: 'San Francisco, CA',
+      period: 'Jun 2026 – Present',
+      description: <>
+        Software engineer in the Identity and Security platforms team at Zip.
+        <br /><br />
+        Owning Zip’s Audit trail platform and User primitives modeling, revamping them to keep with up Zip’s continued growth.
+      </>,
+      technologies: ['Audit Trails', 'Identity', 'Data Modeling', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Graph databases'],
+      link: 'https://ziphq.com'
+    },
+    {
+      title: 'Software Engineer, Identity',
       company: 'PayPal',
       location: 'Austin, TX',
-      period: 'Jul 2024 – Present',
-      description: 'Developing scalable systems that enable secure, reliable access to user and account data for 420M+ PayPal users. Collaborate with 10+ cross-functional teams across Product, Risk, Compliance, and Customer Service to integrate identity solutions. Led migration of 20+ microservices from Jenkins to Harness CI/CD. Mentored new engineers and interns to accelerate onboarding and productivity.',
+      period: 'Jul 2024 – May 2026',
+      description: 'Developed scalable systems that enable secure, reliable access to user and account data for 420M+ PayPal users. Collaborated with 10+ cross-functional teams across Product, Risk, Compliance, and Customer Service to integrate identity solutions. Led migration of 20+ microservices from Jenkins to Harness CI/CD. Mentored new engineers and interns to accelerate onboarding and productivity.',
       technologies: ['Spring Boot', 'Oracle SQL', 'C/C++', 'MCP', 'Jenkins', 'Harness CI/CD', 'DataDog'],
       link: 'https://www.paypal.com'
     },
