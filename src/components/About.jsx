@@ -38,8 +38,9 @@ const About = () => {
             className="space-y-6"
           >
             <p className="text-text-secondary leading-relaxed">
-              I&apos;m currently a Software Engineer on the Identity team at PayPal, building
-              high-traffic backend services that serve as the system of record for user data.
+              I&apos;m a Software Engineer on Zip&apos;s Identity and Security Platforms team in San Francisco.
+              I own the audit trail platform and the data model that defines how Zip represents users.
+              Previously, I worked on PayPal's identity team, building high-traffic backend services that serve as the system of record for user data.
               I&apos;m passionate about AI and full-stack development, and I love exploring how
               technology can create meaningful impact.
             </p>

@@ -1,8 +1,27 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown, Linkedin, Mail } from 'lucide-react'
+import { ChevronDown, Linkedin, Mail, X } from 'lucide-react'
+
+const dismissalKey = 'tinyseclm-dismissed'
 
 const Hero = () => {
+  const [showProject, setShowProject] = useState(() => {
+    try {
+      return localStorage.getItem(dismissalKey) !== 'true'
+    } catch {
+      return true
+    }
+  })
+
+  const dismissProject = () => {
+    setShowProject(false)
+    try {
+      localStorage.setItem(dismissalKey, 'true')
+    } catch {
+      // Dismiss for this visit even if browser storage is disabled.
+    }
+  }
+
   const scrollToAbout = () => {
     document.querySelector('#about').scrollIntoView({ behavior: 'smooth' })
   }
@@ -13,7 +32,7 @@ const Hero = () => {
   }
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <section id="home" className="min-h-screen py-24 flex items-center justify-center relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -38,7 +57,7 @@ const Hero = () => {
             transition={{ delay: 0.6, duration: 0.6 }}
             className="text-2xl md:text-3xl text-text-secondary mb-8"
           >
-            Software Engineer • AI Researcher
+            Software Engineer at Zip • AI Researcher
           </motion.h2>
 
           {/* Description */}
@@ -93,6 +112,22 @@ const Hero = () => {
             </motion.a>
           </motion.div>
 
+          {showProject && (
+            <aside className="glass mx-auto flex max-w-xl items-center gap-2 rounded-2xl py-3 pl-5 pr-2 text-left text-sm leading-relaxed text-text-secondary">
+              <p>
+                Check out <a href="https://adityaaravi.com/TinySecLM/" className="font-semibold text-accent-light underline underline-offset-4 hover:text-white">TinySecLM</a>,
+                a small on-device model I’m building for security tasks like detecting social engineering attacks.
+              </p>
+              <button
+                type="button"
+                aria-label="Dismiss TinySecLM announcement"
+                onClick={dismissProject}
+                className="shrink-0 rounded-full p-3 hover:bg-accent/20 hover:text-white"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </aside>
+          )}
         </motion.div>
       </div>
 
