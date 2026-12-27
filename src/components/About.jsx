@@ -1,3 +1,4 @@
+import SectionHeading from './SectionHeading'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Code, Server, Brain, Users } from 'lucide-react'
@@ -13,22 +14,9 @@ const About = () => {
   return (
     <section id="about" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-            About <span className="gradient-text">Me</span>
-          </h2>
-          {/* <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Software Engineer • AI Researcher • Builder
-          </p> */}
-        </motion.div>
+        <SectionHeading number="01" title="About Me" />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* About Text */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -47,12 +35,12 @@ const About = () => {
             <p className="text-text-secondary leading-relaxed">
               I graduated with honors from the University of California, Davis in Spring 2024
               with a degree in Computer Science and Engineering. Along the way, I received the
-              <a href="https://cs.ucdavis.edu/news/outstanding-senior-spotlight-adityaa-ravi" className="gradient-text"> Outstanding Senior Award </a> 
+              <a href="https://cs.ucdavis.edu/news/outstanding-senior-spotlight-adityaa-ravi" className="text-accent font-medium"> Outstanding Senior Award </a>
               from the College of Engineering and the Outstanding Performance Award from the Computer Science Department.
             </p>
             <p className="text-text-secondary leading-relaxed">
               Beyond coursework, inspiring others to forge their path in Computer Science is close to my heart, 
-              leading me to spearhead multiple student organizations including <a href="https://sachacks.io" className="gradient-text">SacHacks</a>, <a href="https://www.instagram.com/gdscucd/" className="gradient-text">Google Developer Group on Campus at UC Davis</a> (also known as Google Developer Student Club), and the <a href="https://www.cstutoringatdavis.com" className="gradient-text">CS Tutoring Club at UC Davis</a>.
+              leading me to spearhead multiple student organizations including <a href="https://sachacks.io" className="text-accent font-medium">SacHacks</a>, <a href="https://www.instagram.com/gdscucd/" className="text-accent font-medium">Google Developer Group on Campus at UC Davis</a> (also known as Google Developer Student Club), and the <a href="https://www.cstutoringatdavis.com" className="text-accent font-medium">CS Tutoring Club at UC Davis</a>.
             </p>
           </motion.div>
 

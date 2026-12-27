@@ -1,5 +1,5 @@
+import SectionHeading from './SectionHeading'
 import React from 'react'
-import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
 
 const Experience = () => {
@@ -49,20 +49,9 @@ const Experience = () => {
   return (
     <section id="experience" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-            Professional <span className="gradient-text">Experience</span>
-          </h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Roles focused on identity platforms, scalable systems, and measurable impact
-          </p>
-        </motion.div>
+        <SectionHeading number="03" title="Professional Experience">
+          Roles focused on identity platforms, scalable systems, and measurable impact
+        </SectionHeading>
 
         {experiences.map(job => (
           <article key={job.period}>

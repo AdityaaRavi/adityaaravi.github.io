@@ -53,8 +53,38 @@ aside button { margin-left: auto; padding: 10px }
 main section.py-20 { overflow: hidden }
 #highlights, #contact { background: var(--paper) }
 h2, h3, h4 { letter-spacing: -.04em; text-wrap: balance }
-h2 span.gradient-text { background-image: linear-gradient(110deg, var(--primary), #bc3762) }
-p a.gradient-text { color: var(--primary); background: none; font-weight: 500 }
+main .section-heading { margin-bottom: clamp(32px, 4vw, 54px) }
+.section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+.section-heading h2 span {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  font: 600 .52em/1 ui-monospace, Menlo, monospace;
+  color: var(--primary);
+  letter-spacing: 0;
+}
+.section-heading h2 span::after {
+  content: '';
+  width: 3px;
+  height: 1.5em;
+  background: var(--coral);
+  transform: skew(-20deg);
+}
+.section-heading h2::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--coral) 85%, transparent);
+  opacity: .38;
+}
+.section-heading p { margin-top: 16px }
 p a:hover, article a:hover { text-decoration: underline }
 .glass-card, .glass { background: white; border: 1px solid var(--line) }
 #about p.leading-relaxed, article { font-size: 17px; line-height: 1.75 }
@@ -91,6 +121,6 @@ article li { background: #f2f1ff; color: var(--primary); font-size: 14px; paddin
   aside button { padding: 3px }
   article { grid-template-columns: 1fr; gap: 14px }
   main section.py-20 { padding-block: 52px }
-  main .mb-16 { margin-bottom: 32px }
+  .section-heading h2::after { display: none }
   #contact .glass-card { padding: 16px; overflow-wrap: anywhere }
 }
