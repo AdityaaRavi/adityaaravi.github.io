@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, MapPin, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
 const Experience = () => {
   const experiences = [
@@ -12,7 +12,7 @@ const Experience = () => {
       description: <>
         Software engineer in the Identity and Security platforms team at Zip.
         <br /><br />
-        Owning Zip’s Audit trail platform and User primitives modeling, revamping them to keep with up Zip’s continued growth.
+        Owning Zip’s Audit trail platform and User primitives modeling, revamping them to keep up with Zip’s continued growth.
       </>,
       technologies: ['Audit Trails', 'Identity', 'Data Modeling', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Graph databases'],
       link: 'https://ziphq.com'
@@ -64,78 +64,20 @@ const Experience = () => {
           </p>
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent/50 to-accent-light/50"></div>
-
-          <div className="space-y-12">
-            {experiences.map((experience, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.2 }}
-                viewport={{ once: true }}
-                className={`relative flex items-center ${
-                  index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                } flex-col md:gap-8`}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-dark-bg z-10"></div>
-
-                {/* Content Card */}
-                <div className={`glass-card p-8 rounded-xl w-full md:w-1/2 ${
-                  index % 2 === 0 ? 'md:ml-auto' : 'md:mr-auto'
-                }`}>
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-semibold text-text-primary mb-2">
-                        {experience.title}
-                      </h3>
-                      <p className="text-accent font-medium mb-1">
-                        {experience.company}
-                      </p>
-                    </div>
-                    <motion.a
-                      href={experience.link}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="text-text-muted hover:text-accent transition-colors"
-                    >
-                      <ExternalLink size={20} />
-                    </motion.a>
-                  </div>
-
-                  <div className="flex items-center gap-4 text-text-muted text-sm mb-4">
-                    <div className="flex items-center gap-1">
-                      <Calendar size={16} />
-                      {experience.period}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin size={16} />
-                      {experience.location}
-                    </div>
-                  </div>
-
-                  <p className="text-text-secondary leading-relaxed mb-6">
-                    {experience.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {experience.technologies.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-3 py-1 bg-accent/20 text-accent text-xs rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        {experiences.map(job => (
+          <article key={job.period}>
+            <div>
+              <a href={job.link} target="_blank" rel="noreferrer">{job.company} <ExternalLink size={16}/></a>
+              <p>{job.period}</p>
+              <p>{job.location}</p>
+            </div>
+            <div>
+              <h3>{job.title}</h3>
+              <p>{job.description}</p>
+              <ul>{job.technologies.map(skill => <li key={skill}>{skill}</li>)}</ul>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )
