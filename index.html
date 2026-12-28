@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Resolve the theme before first paint without saving a system default.
+      (() => {
+        let saved
+        try {
+          saved = localStorage.getItem('theme')
+        } catch {
+          // Storage can be unavailable in private browsing.
+        }
+        const root = document.documentElement
+        if (saved === 'light' || saved === 'dark') {
+          root.dataset.theme = saved
+        } else {
+          root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          root.dataset.followSystem = ''
+        }
+      })()
+    </script>
     <title>Adityaa Ravi | Software Engineer at Zip &amp; AI Researcher</title>
     <meta name="description" content="I build large-scale software systems and apply AI to solve real-world problems. My work is driven by curiosity, rigor, and ownership in fast-paced environments." />
     <link rel="canonical" href="https://adityaaravi.com/" />
