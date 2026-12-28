@@ -1,26 +1,7 @@
-import React, { useState } from 'react'
-import { ArrowUpRight, Github, Linkedin, Mail, Sparkles, X } from 'lucide-react'
-
-const dismissalKey = 'tinyseclm-dismissed'
+import React from 'react'
+import { ArrowUpRight, Github, Linkedin, Mail, Sparkles } from 'lucide-react'
 
 const Hero = () => {
-  const [showProject, setShowProject] = useState(() => {
-    try {
-      return localStorage.getItem(dismissalKey) !== 'true'
-    } catch {
-      return true
-    }
-  })
-
-  const dismissProject = () => {
-    setShowProject(false)
-    try {
-      localStorage.setItem(dismissalKey, 'true')
-    } catch {
-      // Dismiss for this visit even if browser storage is disabled.
-    }
-  }
-
   return (
     <section id="home">
       <div className="intro">
@@ -38,13 +19,10 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      {showProject && (
-        <aside className="wrap">
-          <Sparkles className="spark" size={21} />
-          <p>Check out <a href="https://adityaaravi.com/TinySecLM/">TinySecLM <ArrowUpRight size={16}/></a>, a small on-device model I’m building for security tasks like detecting social engineering attacks.</p>
-          <button aria-label="Dismiss TinySecLM announcement" onClick={dismissProject}><X size={18}/></button>
-        </aside>
-      )}
+      <aside className="wrap">
+        <Sparkles className="spark" size={21} />
+        <p>Check out <a href="https://adityaaravi.com/TinySecLM/">TinySecLM <ArrowUpRight size={16}/></a>, a small on-device model I’m building for security tasks like detecting social engineering attacks.</p>
+      </aside>
     </section>
   )
 }
