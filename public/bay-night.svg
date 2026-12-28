@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 620">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffad74"/><stop offset=".38" stop-color="#ff626d"/>
+      <stop offset="1" stop-color="#b22d97"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#e73578" stop-opacity=".68"/>
+      <stop offset=".62" stop-color="#7238d2" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#4023bb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist">
+      <stop stop-color="#0c0f23"/><stop offset=".44" stop-color="#0c0f23" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#39227b"/><stop offset=".45" stop-color="#161545"/><stop offset="1" stop-color="#0a0d23"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="0" y2="1">
+      <stop stop-color="#ff766c"/><stop offset="1" stop-color="#ff3982" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="bloom" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <pattern id="truss" width="14" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0l7 10L14 0" stroke="#c24867" stroke-width="2" fill="none"/>
+    </pattern>
+    <pattern id="windows" width="14" height="19" patternUnits="userSpaceOnUse">
+      <rect width="14" height="19" fill="#151639"/>
+      <path d="M2 3h2m4 0h2M2 8h2m4 6h2" stroke="#786cfb" stroke-width="2"/>
+      <path d="M8 8h2M2 14h2" stroke="#ff9776" stroke-width="2"/>
+    </pattern>
+    <clipPath id="bands">
+      <path d="M340 115h290v105H340zM340 223h290v16H340zM340 243h290v14H340zM340 262h290v12H340zM340 280h290v11H340zM340 298h290v9H340zM340 315h290v8H340zM340 332h290v6H340zM340 348h290v5H340zM340 364h290v4H340z"/>
+    </clipPath>
+    <g id="tower">
+      <path fill="#451949" d="M-23 0h10v331h-15zM13 0h10l6 331H12z"/>
+      <path fill="#25142e" stroke="#ff615c" stroke-width="2.4" fill-rule="evenodd" d="M-27 0h10v6H9V0h10l6 331h-59z
+        M-17 17H9v26h-26zM-17 53H9v28h-26zM-17 91H9v31h-26zM-17 133H9v33h-26zM-18 177h28v36h-28zM-19 225h30v42h-30zM-20 278h32v53h-32z"/>
+      <path fill="#ffc0a3" d="M-27 0h3l-6 331h-4zM9 0h2l4 331h-3z"/>
+      <path fill="#ff645f" d="M-39 326h73v12h-73z"/>
+    </g>
+    <g id="bridge">
+  <g transform="translate(0 478) skewY(-8)">
+    <path d="M160 0h640v10H160z" fill="url(#truss)"/>
+    <path d="M160 0H800M160 10H800" stroke="#ff816e" stroke-width="3"/>
+  </g>
+  <g stroke="#ff665f" fill="none">
+    <path d="M154 456Q281 386 350 247Q474 525 640 111Q725 272 831 309" stroke-width="3"/>
+    <path d="M154 456Q259 386 324 247Q430 525 597 111Q685 272 831 327" stroke-width="2"/>
+    <!-- Vertical suspenders -->
+    <path stroke-opacity=".75" d="M171 446V454 M187 436V452 M202 425V450 M218 414V447 M232 402V445 M246 389V443 M260 376V441 M273 362V440 M286 347V438 M298 332V436 M309 316V435 M320 300V433 M331 283V431 M341 265V430 M361 271V427 M373 292V426 M385 310V424 M396 325V422 M409 338V421 M421 347V419 M433 354V417 M446 358V415 M458 359V414 M471 357V412 M484 352V410 M498 344V408 M511 334V406 M525 321V404 M539 304V402 M553 285V400 M567 263V398 M581 239V396 M596 211V394 M610 181V392 M625 147V390 M651 132V387 M663 152V385 M675 170V383 M687 188V381 M699 205V380 M711 220V378 M724 234V376 M737 247V374 M750 260V373 M763 271V371 M776 280V369 M789 289V367 M803 297V365 M817 304V363"/>
+  </g>
+  <use xlink:href="#tower" transform="translate(339 242) scale(.62)"/>
+  <use xlink:href="#tower" transform="translate(622 104) scale(1.06)"/>
+    </g>
+  </defs>
+  <ellipse cx="493" cy="315" rx="415" ry="311" fill="url(#haze)"/>
+  <!-- Night sky -->
+  <path stroke="#bcb6ff" stroke-width="2" stroke-linecap="round" d="M155 274h0m32-89h0m38 30h0m18-99h0m85-22h0m6 82h0m42-36h0m5-78h0m66 32h0m59-43h0m61 73h0m31-55h0m72 21h0m19 72h0m63-78h0m26 92h0m-76 83h0m-427-14h0m28 59h0m-93-22h0"/>
+  <path stroke="#e4dcff" d="M277 166h10m-5-5v10M526 90h7m-3.5-3.5v7M718 127h12m-6-6v12M350 218h6m-3-3v6"/>
+  <circle cx="486" cy="255" r="131" clip-path="url(#bands)" fill="url(#sun)"/>
+  <g stroke="#9075ff" stroke-width="1.4" stroke-linejoin="round">
+    <path fill="#30235c" d="M0 390L165 328l50 21 61-6 72 33 80-27 39-2 102-41 57 22 70-17 104-52v220H0z"/>
+    <path fill="#211952" d="M0 365l111 22 77-31 100 35 95-10 45 11 70-23 68-5 91-38 53 18 90-49v182H0z"/>
+  <path fill="url(#windows)" stroke="#9587ff" d="M90 455v-30h33v-25h12v11h9v-35h19v39h7l12-78 13 78h8v-29h14v-28h16v50h7v-36q8-70 16 0v38h11v-20h10v-13h15v39h11v-12h17v19h30v32z"/>
+    <path fill="#111331" d="M0 440l168-15 77 6 62-17 77 14 113-34 51 6 122-33 130-3v107H0z"/>
+  </g>
+  <!-- Perspective lines and reflections -->
+  <path fill="url(#water)" d="M0 451H800v169H0z"/>
+  <path fill="none" stroke="#7563ff" stroke-width="1.4" opacity=".75"
+    d="M0 452H800M0 459H800M0 469H800M0 484H800M0 506H800M0 538H800M0 585H800
+       M102 451L-280 620M155 451L-140 620M208 451L0 620M261 451L140 620M314 451L280 620M367 451L420 620M420 451L560 620M473 451L700 620M526 451L840 620"/>
+  <path fill="url(#reflection)" d="M395 453h174l-86 6 52 5-84 2 102 10-77 1 30 6-110-4 39-8-52-6 75-3zM425 491h97l-60 6zM400 504h108l-57 5zM420 517h85l-100 6zM410 535h78l-36 8z"/>
+  <use xlink:href="#bridge" filter="url(#bloom)" opacity=".85"/>
+  <use xlink:href="#bridge"/>
+  <path fill="#1a1945" stroke="#867eff" d="M0 423l120 9 63 17 32 10 44 6-70 3-74-3L0 474z"/>
+  <g fill="#0d102a" stroke="#8272ff" stroke-width="2">
+    <path d="M810 382l-84 34-29 5-46 30-91 15 49 6-99 23 162 7 138-9z"/>
+    <path d="M810 410l-77 19-47 37-78 27-16 12-107 14-49 20 126 8 248-6z"/>
+    <path d="M810 445l-119 43-57 38-49 4-48 27-115 14-61 21-77 10-60 24h586z"/>
+    <path d="M810 514l-88 9-90 48-56 4-125 51h359z"/>
+  </g>
+  <path fill="#ccbcff" d="M288 516h38l-7 6h-24zm20-37v34h-18zm3 10 12 24h-12z"/>
+  <path fill="url(#mist)" d="M0 0h800v620H0z"/>
+</svg>

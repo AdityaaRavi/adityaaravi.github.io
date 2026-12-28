@@ -12,9 +12,9 @@ export default {
         'dark-card': '#2a2a2a',
         'accent': '#493bcb',
         'accent-light': '#ff724f',
-        'text-primary': '#181a39',
-        'text-secondary': '#444762',
-        'text-muted': '#565972',
+        'text-primary': 'var(--ink)',
+        'text-secondary': 'var(--secondary-text)',
+        'text-muted': 'rgb(var(--muted-rgb) / <alpha-value>)',
       },
       backdropBlur: {
         'xs': '2px',

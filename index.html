@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Apply the saved theme before the first paint, including the static intro.
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch {
+        // Storage can be unavailable in private browsing.
+      }
+    </script>
     <title>Adityaa Ravi | Software Engineer at Zip &amp; AI Researcher</title>
     <meta name="description" content="I build large-scale software systems and apply AI to solve real-world problems. My work is driven by curiosity, rigor, and ownership in fast-paced environments." />
     <link rel="canonical" href="https://adityaaravi.com/" />

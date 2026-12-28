@@ -5,7 +5,7 @@ const Hero = () => {
   return (
     <section id="home">
       <div className="intro">
-        <img src="/bay.svg" alt="" className="bay" />
+        <div className="bay" aria-hidden="true" />
         <div className="wrap">
           <div className="copy">
             <h1>Hi, I’m <span className="gradient-text">Adityaa Ravi</span></h1>
