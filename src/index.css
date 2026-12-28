@@ -87,9 +87,17 @@ main .section-heading { margin-bottom: clamp(32px, 4vw, 54px) }
 .section-heading p { margin-top: 16px }
 p a:hover, article a:hover { text-decoration: underline }
 .glass-card, .glass { background: white; border: 1px solid var(--line) }
-#about p.leading-relaxed, article { font-size: 17px; line-height: 1.75 }
-#about .flex.items-center { flex-direction: column; align-items: start; gap: 12px }
-#about .text-sm { font-size: 15px }
+.about-story {
+  background: #f5f4ff;
+  border-radius: 18px;
+  padding: clamp(22px, 2vw, 32px);
+}
+.about-story:nth-child(2) { background: #fff5ef }
+.about-story svg { color: var(--primary); margin-left: -3px }
+.about-story h3 { margin: 18px 0 10px; font-size: 23px; font-weight: 600 }
+.about-story p { color: #444762; line-height: 1.65; text-wrap: pretty }
+.about-story a { color: var(--primary); font-weight: 500 }
+article { font-size: 17px; line-height: 1.75 }
 .bg-accent\/20 { background: #f1efff }
 article { display: grid; grid-template-columns: 1fr 2.3fr; gap: 24px; padding-block: 36px; border-top: 1px solid var(--line); color: #444762 }
 article a, article h3 { font-size: 23px; font-weight: 600; gap: 8px; margin-bottom: 6px }
