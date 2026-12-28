@@ -10,8 +10,38 @@ export default function Navbar() {
 
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
 
+  useEffect(() => {
+    const system = window.matchMedia('(prefers-color-scheme: dark)')
+    const root = document.documentElement
+    const syncSystem = () => {
+      if ('followSystem' in root.dataset) {
+        root.dataset.theme = system.matches ? 'dark' : 'light'
+        setDark(system.matches)
+      }
+    }
+    const syncTabs = (event) => {
+      if (event.key !== 'theme' && event.key !== null) return
+      if (event.newValue === 'dark' || event.newValue === 'light') {
+        delete root.dataset.followSystem
+        root.dataset.theme = event.newValue
+        setDark(event.newValue === 'dark')
+      } else {
+        root.dataset.followSystem = ''
+        syncSystem()
+      }
+    }
+    syncSystem()
+    system.addEventListener('change', syncSystem)
+    window.addEventListener('storage', syncTabs)
+    return () => {
+      system.removeEventListener('change', syncSystem)
+      window.removeEventListener('storage', syncTabs)
+    }
+  }, [])
+
   const toggleTheme = () => {
     const theme = dark ? 'light' : 'dark'
+    delete document.documentElement.dataset.followSystem
     document.documentElement.dataset.theme = theme
     setDark(!dark)
     try {
