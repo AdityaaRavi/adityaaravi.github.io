@@ -7,14 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-bg': '#0a0a0a',
+        'dark-bg': '#ffffff',
         'dark-surface': '#1a1a1a',
         'dark-card': '#2a2a2a',
-        'accent': '#6366f1',
-        'accent-light': '#818cf8',
-        'text-primary': '#ffffff',
-        'text-secondary': '#a1a1aa',
-        'text-muted': '#71717a',
+        'accent': '#493bcb',
+        'accent-light': '#ff724f',
+        'text-primary': '#181a39',
+        'text-secondary': '#444762',
+        'text-muted': '#565972',
       },
       backdropBlur: {
         'xs': '2px',
