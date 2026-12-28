@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const sections = ['Home', 'About', 'Highlights', 'Experience', 'Contact']
+const resumeUrl = null // Set to the updated PDF path to show the résumé button.
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -30,9 +31,11 @@ export default function Navbar() {
               onClick={() => setOpen(false)}>{name}</a>
           ))}
         </div>
-        <a className="resume" href="/resume/Adityaa_resume_2025.pdf" target="_blank" rel="noreferrer">
-          Resume <ArrowUpRight size={17} />
-        </a>
+        {resumeUrl && (
+          <a className="resume" href={resumeUrl} target="_blank" rel="noreferrer">
+            Resume <ArrowUpRight size={17} />
+          </a>
+        )}
         <button className="toggle" aria-label="Toggle navigation" aria-controls="links"
           aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </nav>
