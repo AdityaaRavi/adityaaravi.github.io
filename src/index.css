@@ -94,7 +94,7 @@ h1 span { display: block; font-size: clamp(60px, 7.15vw, 98px); letter-spacing: 
 aside.wrap { gap: 16px; padding: 19px 0; font-size: 15px; color: #454561; border-bottom: 1px solid var(--line) }
 aside svg { flex-shrink: 0 }
 aside a, article a { display: inline-flex; color: var(--primary); font-weight: 600 }
-main section.py-20 { overflow: hidden }
+main section.py-20 { overflow: clip }
 #highlights, #contact { background: var(--paper) }
 h2, h3, h4 { letter-spacing: -.04em; text-wrap: balance }
 main .section-heading { margin-bottom: clamp(32px, 4vw, 54px) }
@@ -144,10 +144,56 @@ p a:hover, article a:hover { text-decoration: underline }
 article { font-size: 17px; line-height: 1.75 }
 .bg-accent\/20 { background: var(--tint) }
 article { display: grid; grid-template-columns: 1fr 2.3fr; gap: 24px; padding-block: 36px; border-top: 1px solid var(--line); color: var(--secondary-text) }
-article a, article h3 { font-size: 23px; font-weight: 600; gap: 8px; margin-bottom: 6px }
-article h3 { color: var(--ink) }
+article h3 { color: var(--ink); font-size: 23px; font-weight: 600 }
+.company-link {
+  align-self: start;
+  justify-self: start;
+  gap: 12px;
+  padding-block: 4px;
+}
+.company-link img { height: 44px; width: auto }
+.company-link svg { transition: transform .2s ease }
+.company-link:hover svg { transform: translate(2px, -2px) }
+[data-theme="dark"] .company-link img { filter: brightness(0) invert(1) }
+@media (min-width: 761px) {
+  .company-link { position: sticky; top: 104px }
+}
+@media (max-width: 760px) {
+  .company-link img { height: 32px }
+}
+.role-meta { font-size: 15px; line-height: 1.5; margin-bottom: 12px }
 article ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px }
 article li { background: var(--tint); color: var(--primary); font-size: 14px; padding: 3px 12px; border-radius: 20px }
+.internship { border-top: 1px solid var(--line) }
+.internship:first-of-type { margin-top: 28px }
+.internship[open] { padding-bottom: 24px }
+.internship summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.internship summary::-webkit-details-marker { display: none }
+.internship strong { display: block; font-size: 18px; color: var(--ink); font-weight: 600 }
+.internship-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.internship summary:hover strong { color: var(--primary) }
+.internship[open] svg { transform: rotate(180deg) }
+.internship:not([open]) .hide-details, .internship[open] .show-details { display: none }
+@media (max-width: 480px) {
+  .internship summary { flex-direction: column; align-items: start; gap: 6px }
+}
 @media (max-width: 960px) {
   .copy { width: 56% }
   .summary { font-size: 16px }
