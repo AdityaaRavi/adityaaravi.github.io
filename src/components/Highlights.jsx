@@ -1,3 +1,4 @@
+import SectionHeading from './SectionHeading'
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
@@ -122,20 +123,9 @@ const Highlights = () => {
   return (
     <section id="highlights" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-            Highlights & <span className="gradient-text">Impact</span>
-          </h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            A rotating window into awards, leadership, and research moments
-          </p>
-        </motion.div>
+        <SectionHeading number="02" title="Highlights & Impact">
+          A rotating window into awards, leadership, and research moments
+        </SectionHeading>
 
         <div className="max-w-5xl mx-auto" ref={containerRef}>
           <div

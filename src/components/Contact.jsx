@@ -1,3 +1,4 @@
+import SectionHeading from './SectionHeading'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Linkedin, Github } from 'lucide-react'
@@ -26,21 +27,10 @@ const Contact = () => {
   return (
     <section id="contact" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-            Let&apos;s <span className="gradient-text">Connect</span>
-          </h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Feel free to reach out. I&apos;m always open to thoughtful conversations about AI,
-            full-stack systems, and building meaningful products.
-          </p>
-        </motion.div>
+        <SectionHeading number="04" title="Let's Connect">
+          Feel free to reach out. I&apos;m always open to thoughtful conversations about AI,
+          full-stack systems, and building meaningful products.
+        </SectionHeading>
 
         <div className="grid lg:grid-cols-2 gap-12">
           <motion.div
